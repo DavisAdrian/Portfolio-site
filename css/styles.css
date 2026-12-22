@@ -358,7 +358,7 @@ header.scrolled {
     transition: var(--transition);
     position: relative;
     overflow: hidden;
-    height: 525px;
+    min-height: 525px;
     display: flex;
     flex-direction: column;
 }
@@ -648,5 +648,12 @@ body.loaded {
     .project-card {
         height: auto;
         min-height: 350px;
+    }
+
+    /* Leave room for the 20px offset border so it can't overflow narrow screens */
+    .profile-pic {
+        width: min(300px, calc(100% - 40px));
+        height: auto;
+        aspect-ratio: 1 / 1;
     }
 }
